@@ -7,17 +7,22 @@
 </head>
 <body>
 <div id="app">
-    <h1>הלו"ז השבועי שלי:</h1>
+    <h1 data-i18n="title">הלו"ז השבועי שלי</h1>
+    <select id="langSelect">
+        <option value="he">עברית</option>
+        <option value="en">english</option>
+        <option value="ru">Русский</option>
+    </select>
     <table>
-      <tr>
-          <th></th>
-          <th>יום ראשון</th>
-          <th>יום שני</th>
-          <th>יום שלישי</th>
-          <th>יום רביעי</th>
-          <th>יום חמישי</th>
-          <th>יום שישי</th>
-          <th>יום שבת</th>
+        <tr>
+            <th></th>
+            <th data-i18n="sun">יום ראשון</th>
+            <th data-i18n="mon">יום שני</th>
+            <th data-i18n="tue">יום שלישי</th>
+            <th data-i18n="wed">יום רביעי</th>
+            <th data-i18n="thu">יום חמישי</th>
+            <th data-i18n="fri">יום שישי</th>
+            <th data-i18n="sat">יום שבת</th>
       </tr>
         <tr>
             <td>8:00</td>
@@ -165,12 +170,10 @@
             <td></td>
             <td></td>
             <td></td>
-        </tr>
 
-        </tr>
       </tr>
     </table>
-    <button id="clearBtn">נקה הכל</button>
+    <button id="clearBtn" data-i18n="clear">נקה הכל</button>
 </div>
 <script src="index.js"></script>
 </body>

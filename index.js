@@ -1,6 +1,5 @@
 const cells = document.querySelectorAll("td");
 
-// 1. פונקציה אחת לצביעה (במקום הקוד שהיה בתוך blur)
 function colorCell(cell) {
     const text = cell.textContent;
     cell.style.backgroundColor = "";
@@ -18,7 +17,6 @@ function colorCell(cell) {
     }
 }
 
-// 2. תאים שאפשר לערוך (בלי עמודת השעות)
 const editableCells = [];
 cells.forEach(function (cell) {
     if (cell.cellIndex !== 0) {
@@ -32,14 +30,12 @@ cells.forEach(function (cell) {
     }
 });
 
-// 3. מזהה השבוע: התאריך של יום ראשון האחרון
 function getWeekId() {
     const d = new Date();
     d.setDate(d.getDate() - d.getDay());
     return d.toDateString();
 }
 
-// 4. שמירה
 function saveSchedule() {
     const data = editableCells.map(function (cell) {
         return cell.textContent;
@@ -48,7 +44,6 @@ function saveSchedule() {
     localStorage.setItem("weekId", getWeekId());
 }
 
-// 5. טעינה (ואיפוס אם השבוע התחלף)
 function loadSchedule() {
     const saved = localStorage.getItem("schedule");
     const savedWeek = localStorage.getItem("weekId");
@@ -65,7 +60,6 @@ function loadSchedule() {
     });
 }
 
-// 6. נקה הכל (עכשיו גם מעדכן את השמירה)
 document.getElementById("clearBtn").addEventListener("click", function () {
     editableCells.forEach(function (cell) {
         cell.textContent = "";
@@ -74,4 +68,49 @@ document.getElementById("clearBtn").addEventListener("click", function () {
     saveSchedule();
 });
 
+// ---------- שפות ----------
+const translations = {
+    he: {
+        title: "הלו\"ז השבועי שלי", clear: "נקה הכל",
+        sun: "יום ראשון", mon: "יום שני", tue: "יום שלישי",
+        wed: "יום רביעי", thu: "יום חמישי", fri: "יום שישי", sat: "יום שבת"
+    },
+    en: {
+        title: "My Weekly Schedule", clear: "Clear all",
+        sun: "Sunday", mon: "Monday", tue: "Tuesday",
+        wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday"
+    },
+    ru: {
+        title: "Моё еженедельное расписание", clear: "Очистить всё",
+        sun: "Воскресенье", mon: "Понедельник", tue: "Вторник",
+        wed: "Среда", thu: "Четверг", fri: "Пятница", sat: "Суббота"
+    }
+};
+
+function setLanguage(language) {
+    // 1. שומרים את הבחירה
+    localStorage.setItem("language", language);
+
+    // 2. משנים שפה וכיוון של הדף
+    document.documentElement.lang = language;
+    document.documentElement.dir = (language === "he") ? "rtl" : "ltr";
+
+    // 3. מחליפים את כל הטקסטים שמסומנים ב-data-i18n
+    const elements = document.querySelectorAll("[data-i18n]");
+    elements.forEach(function (element) {
+        const key = element.dataset.i18n;
+        element.textContent = translations[language][key];
+    });
+
+    // 4. מעדכנים גם את התפריט עצמו
+    document.getElementById("langSelect").value = language;
+}
+
+// כשהמשתמש בוחר שפה בתפריט
+document.getElementById("langSelect").addEventListener("change", function (event) {
+    setLanguage(event.target.value);
+});
+
+// ---------- הפעלה כשהדף נטען ----------
 loadSchedule();
+setLanguage(localStorage.getItem("language") || "he");
