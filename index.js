@@ -1,18 +1,31 @@
 const cells = document.querySelectorAll("td");
 
+const keywords = {
+    cancel: ["בוטל", "נדחה", "cancel", "postpone", "отмен", "перенес"],
+    study:  ["לימודים", "study", "studies", "учеб", "учёб"],
+    work:   ["עבודה", "work", "работ"],
+    leisure:["פנאי", "leisure", "free time", "свободное время", "отдых"]
+};
+
+function hasWord(text, words) {
+    return words.some(function (word) {
+        return text.includes(word);
+    });
+}
+
 function colorCell(cell) {
-    const text = cell.textContent;
+    const text = cell.textContent.toLowerCase();
     cell.style.backgroundColor = "";
     cell.style.textDecoration = "";
 
-    if (text.includes("בוטל") || text.includes("נדחה")) {
+    if (hasWord(text, keywords.cancel)) {
         cell.style.backgroundColor = "red";
         cell.style.textDecoration = "line-through";
-    } else if (text.includes("לימודים")) {
+    } else if (hasWord(text, keywords.study)) {
         cell.style.backgroundColor = "lightblue";
-    } else if (text.includes("עבודה")) {
+    } else if (hasWord(text, keywords.work)) {
         cell.style.backgroundColor = "lightgreen";
-    } else if (text.includes("פנאי")) {
+    } else if (hasWord(text, keywords.leisure)) {
         cell.style.backgroundColor = "lightcoral";
     }
 }
