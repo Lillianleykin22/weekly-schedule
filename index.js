@@ -2,9 +2,9 @@ const cells = document.querySelectorAll("td");
 
 const keywords = {
     cancel: ["בוטל", "נדחה", "cancel", "postpone", "отмен", "перенес"],
-    study:  ["לימודים", "study", "studies", "учеб", "учёб"],
-    work:   ["עבודה", "work", "работ"],
-    leisure:["פנאי", "leisure", "free time", "свободное время", "отдых"]
+    study: ["לימודים", "study", "studies", "учеб", "учёб"],
+    work: ["עבודה", "work", "работ"],
+    leisure: ["פנאי", "leisure", "free time", "свободное время", "отдых"]
 };
 
 function hasWord(text, words) {
@@ -88,19 +88,31 @@ const translations = {
         title: "הלו\"ז השבועי שלי", clear: "נקה הכל",
         sun: "יום ראשון", mon: "יום שני", tue: "יום שלישי",
         wed: "יום רביעי", thu: "יום חמישי", fri: "יום שישי", sat: "יום שבת",
-        study: "לימודים", work: "עבודה", leisure: "פנאי", cancel: "בוטל", showReport: "הצג דיווח", empty: "ריקים"
+        study: "לימודים", work: "עבודה", leisure: "פנאי", cancel: "בוטל", showReport: "הצג דיווח", empty: "ריקים", reminder: "בעוד 10 דקות"
     },
     en: {
         title: "My Weekly Schedule", clear: "Clear all",
         sun: "Sunday", mon: "Monday", tue: "Tuesday",
         wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday",
-        study: "Study", work: "Work", leisure: "Leisure", cancel: "Cancelled", showReport: "show report", empty: "empty"
+        study: "Study", work: "Work", leisure: "Leisure", cancel: "Cancelled", showReport: "show report", empty: "empty", reminder: "In 10 minutes"
     },
     ru: {
-        title: "Моё еженедельное расписание", clear: "Очистить всё",
-        sun: "Воскресенье", mon: "Понедельник", tue: "Вторник",
-        wed: "Среда", thu: "Четверг", fri: "Пятница", sat: "Суббота",
-        study: "Учёба", work: "Работа", leisure: "Отдых", cancel: "Отменено", showReport: "Показать отчёт", empty: "Пусто"
+        title: "Моё еженедельное расписание",
+        clear: "Очистить всё",
+        sun: "Воскресенье",
+        mon: "Понедельник",
+        tue: "Вторник",
+        wed: "Среда",
+        thu: "Четверг",
+        fri: "Пятница",
+        sat: "Суббота",
+        study: "Учёба",
+        work: "Работа",
+        leisure: "Отдых",
+        cancel: "Отменено",
+        showReport: "Показать отчёт",
+        empty: "Пусто",
+        reminder: "Через 10 минут"
     }
 };
 
@@ -138,7 +150,7 @@ function setLanguage(language) {
     translateCells(language);
 
     document.getElementById("langSelect").value = language;
-    if(document.getElementById("showReport").textContent !== ""){
+    if (document.getElementById("showReport").textContent !== "") {
         showReport();
     }
 }
@@ -146,24 +158,21 @@ function setLanguage(language) {
 document.getElementById("langSelect").addEventListener("change", function (event) {
     setLanguage(event.target.value);
 });
-function showReport(){
+
+function showReport() {
     const language = localStorage.getItem("language") || "he";
     const count = {study: 0, work: 0, leisure: 0, cancel: 0, empty: 0};
     editableCells.forEach(function (cell) {
         const text = cell.textContent.trim().toLowerCase();
-        if(text === "") {
+        if (text === "") {
             count.empty++;
-        }
-        else if(hasWord(text, keywords.cancel)) {
+        } else if (hasWord(text, keywords.cancel)) {
             count.cancel++;
-        }
-        else if(hasWord(text, keywords.study)) {
+        } else if (hasWord(text, keywords.study)) {
             count.study++;
-        }
-        else if(hasWord(text, keywords.work)) {
+        } else if (hasWord(text, keywords.work)) {
             count.work++;
-        }
-        else if(hasWord(text, keywords.leisure)) {
+        } else if (hasWord(text, keywords.leisure)) {
             count.leisure++;
         }
     })
@@ -174,8 +183,42 @@ function showReport(){
         translations[language].cancel + ": " + count.cancel + " | " +
         translations[language].empty + ": " + count.empty;
 }
+
 document.getElementById("reportBtn").addEventListener("click", showReport);
 
 // ---------- הפעלה כשהדף נטען ----------
 loadSchedule();
 setLanguage(localStorage.getItem("language") || "he");
+
+
+let lastAlerted = -1;
+const minutesBefore = 10;
+setInterval(function () {
+    const now = new Date();
+    const minutes = now.getMinutes();
+    const day = now.getDay();
+    const hour = now.getHours();
+    const nextHour = hour + 1;
+    const index = (nextHour - 8) * 7 + day;
+    if (nextHour < 8 || nextHour > 22) {
+        return;
+    }
+    const text = editableCells[index].textContent.trim();
+    if(minutes < 60 - minutesBefore)
+    {
+        return;
+    }
+    if (text === "") {
+        return;
+    }
+    if (lastAlerted === nextHour) {
+        return;
+    } else {
+        lastAlerted = nextHour;
+    }
+    const language = localStorage.getItem("language") || "he";
+    alert(translations[language].reminder + ": " + text);
+}, 60000);
+
+
+
