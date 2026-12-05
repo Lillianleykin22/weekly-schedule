@@ -88,19 +88,19 @@ const translations = {
         title: "הלו\"ז השבועי שלי", clear: "נקה הכל",
         sun: "יום ראשון", mon: "יום שני", tue: "יום שלישי",
         wed: "יום רביעי", thu: "יום חמישי", fri: "יום שישי", sat: "יום שבת",
-        study: "לימודים", work: "עבודה", leisure: "פנאי", cancel: "בוטל"
+        study: "לימודים", work: "עבודה", leisure: "פנאי", cancel: "בוטל", showReport: "הצג דיווח", empty: "ריקים"
     },
     en: {
         title: "My Weekly Schedule", clear: "Clear all",
         sun: "Sunday", mon: "Monday", tue: "Tuesday",
         wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday",
-        study: "Study", work: "Work", leisure: "Leisure", cancel: "Cancelled"
+        study: "Study", work: "Work", leisure: "Leisure", cancel: "Cancelled", showReport: "show report", empty: "empty"
     },
     ru: {
         title: "Моё еженедельное расписание", clear: "Очистить всё",
         sun: "Воскресенье", mon: "Понедельник", tue: "Вторник",
         wed: "Среда", thu: "Четверг", fri: "Пятница", sat: "Суббота",
-        study: "Учёба", work: "Работа", leisure: "Отдых", cancel: "Отменено"
+        study: "Учёба", work: "Работа", leisure: "Отдых", cancel: "Отменено", showReport: "Показать отчёт", empty: "Пусто"
     }
 };
 
@@ -138,11 +138,43 @@ function setLanguage(language) {
     translateCells(language);
 
     document.getElementById("langSelect").value = language;
+    if(document.getElementById("showReport").textContent !== ""){
+        showReport();
+    }
 }
 
 document.getElementById("langSelect").addEventListener("change", function (event) {
     setLanguage(event.target.value);
 });
+function showReport(){
+    const language = localStorage.getItem("language") || "he";
+    const count = {study: 0, work: 0, leisure: 0, cancel: 0, empty: 0};
+    editableCells.forEach(function (cell) {
+        const text = cell.textContent.trim().toLowerCase();
+        if(text === "") {
+            count.empty++;
+        }
+        else if(hasWord(text, keywords.cancel)) {
+            count.cancel++;
+        }
+        else if(hasWord(text, keywords.study)) {
+            count.study++;
+        }
+        else if(hasWord(text, keywords.work)) {
+            count.work++;
+        }
+        else if(hasWord(text, keywords.leisure)) {
+            count.leisure++;
+        }
+    })
+    document.getElementById("showReport").textContent =
+        translations[language].study + ": " + count.study + " | " +
+        translations[language].work + ": " + count.work + " | " +
+        translations[language].leisure + ": " + count.leisure + " | " +
+        translations[language].cancel + ": " + count.cancel + " | " +
+        translations[language].empty + ": " + count.empty;
+}
+document.getElementById("reportBtn").addEventListener("click", showReport);
 
 // ---------- הפעלה כשהדף נטען ----------
 loadSchedule();
