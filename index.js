@@ -88,13 +88,13 @@ const translations = {
         title: "הלו\"ז השבועי שלי", clear: "נקה הכל",
         sun: "יום ראשון", mon: "יום שני", tue: "יום שלישי",
         wed: "יום רביעי", thu: "יום חמישי", fri: "יום שישי", sat: "יום שבת",
-        study: "לימודים", work: "עבודה", leisure: "פנאי", cancel: "בוטל", showReport: "הצג דיווח", empty: "ריקים", reminder: "בעוד 10 דקות"
+        study: "לימודים", work: "עבודה", leisure: "פנאי", cancel: "בוטל", showReport: "הצג דיווח", empty: "ריקים", reminder: "בעוד", minutes: "דקות"
     },
     en: {
         title: "My Weekly Schedule", clear: "Clear all",
         sun: "Sunday", mon: "Monday", tue: "Tuesday",
         wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday",
-        study: "Study", work: "Work", leisure: "Leisure", cancel: "Cancelled", showReport: "show report", empty: "empty", reminder: "In 10 minutes"
+        study: "Study", work: "Work", leisure: "Leisure", cancel: "Cancelled", showReport: "show report", empty: "empty", reminder: "In", minutes: "Minutes"
     },
     ru: {
         title: "Моё еженедельное расписание",
@@ -112,7 +112,8 @@ const translations = {
         cancel: "Отменено",
         showReport: "Показать отчёт",
         empty: "Пусто",
-        reminder: "Через 10 минут"
+        reminder: "Через",
+        minutes: " минут"
     }
 };
 
@@ -191,8 +192,10 @@ loadSchedule();
 setLanguage(localStorage.getItem("language") || "he");
 
 
-let lastAlerted = -1;
-const minutesBefore = 10;
+let lastAlerted = {
+    30: -1, 10: -1
+};
+const reminderOffsets = [30, 10];
 setInterval(function () {
     const now = new Date();
     const minutes = now.getMinutes();
@@ -204,21 +207,27 @@ setInterval(function () {
         return;
     }
     const text = editableCells[index].textContent.trim();
-    if(minutes < 60 - minutesBefore)
-    {
-        return;
-    }
-    if (text === "") {
-        return;
-    }
-    if (lastAlerted === nextHour) {
-        return;
-    } else {
-        lastAlerted = nextHour;
-    }
-    const language = localStorage.getItem("language") || "he";
-    alert(translations[language].reminder + ": " + text);
+    reminderOffsets.forEach(function (offset) {
+        if (minutes < 60 - offset) {
+            return;
+        }
+        if (text === "") {
+            return;
+        }
+        if (lastAlerted[offset] === nextHour) {
+            return;
+        } else {
+            lastAlerted[offset] = nextHour;
+        }
+        const language = localStorage.getItem("language") || "he";
+
+
+        alert(translations[language].reminder + " " + offset + " " + translations[language].minutes + ": " + text)
+    });
 }, 60000);
+
+
+
 
 
 
