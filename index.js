@@ -19,14 +19,14 @@ function colorCell(cell) {
     cell.style.textDecoration = "";
 
     if (hasWord(text, keywords.cancel)) {
-        cell.style.backgroundColor = "red";
+        cell.style.backgroundColor = "#ffc9c9";
         cell.style.textDecoration = "line-through";
     } else if (hasWord(text, keywords.study)) {
-        cell.style.backgroundColor = "lightblue";
+        cell.style.backgroundColor = "#cfe8ff";
     } else if (hasWord(text, keywords.work)) {
-        cell.style.backgroundColor = "lightgreen";
+        cell.style.backgroundColor = "#c1f0e5";
     } else if (hasWord(text, keywords.leisure)) {
-        cell.style.backgroundColor = "lightcoral";
+        cell.style.backgroundColor = "#fff1d6";
     }
 }
 

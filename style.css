@@ -1,67 +1,115 @@
-h1{
-    color: darkcyan;
+h1 {
+    color: #8e6bbf;
     text-align: center;
     text-decoration: underline;
     padding: 10px;
 }
-body{
-    background-color: aliceblue;
+
+body {
+    background: linear-gradient(135deg, #ffe5ec, #e0c3fc, #c1f0e5, #fff1d6);
+    font-family: 'Varela Round', sans-serif;
+    min-height: 100vh;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
 }
-table{
-    background-color: aqua;
-    border: 1px solid black;
+button {
+    border: none;
+    background-color: #ffe5ec;
+    color: #6b4a9e;
+    font-family: inherit;
+    border-radius: 20px;
+    cursor: pointer;
+    padding: 8px 18px ;
+    transition: 0.2s ;
+    margin: 5px;
+}
+button:hover {
+    background-color: #e0c3fc;
+}
+select{
+    border: none;
+    background-color: #ffe5ec;
+    color: #6b4a9e;
+    font-family: inherit;
+    border-radius: 20px;
+    cursor: pointer;
+    padding: 8px 18px ;
+    transition: 0.2s ;
+    margin: 5px;
+}
+table {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: #d9c2f0;
+    border-radius: 10px;
     table-layout: fixed;
     width: 100%;
     height: 100%;
     text-align: center;
+    box-shadow: 0 4px 12px #96aee4;
 }
-th{
-    background-color: paleturquoise;
-    border: 1px solid black;
+
+th {
+    background-color: #e0c3fc;
+    border: #d9c2f0;
     width: 100%;
     height: 100%;
     min-width: 100px;
     text-align: center;
 }
+
 td {
-    background-color: turquoise;
-    border: 1px solid black;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid #d9c2f0;
     width: 100%;
     height: 100%;
     text-align: center;
+    transition: 0.2s;
 }
-td:hover{
-    background-color: paleturquoise;
+
+td:hover {
+    background-color: #ffe5ec;
     cursor: pointer;
+    border-radius: 10px;
 }
-td:focus{
-    background-color: cornflowerblue;
-    outline-color: lightblue;
+
+td:focus {
+    background-color: #c1f0e5;
+    outline: 2px solid white;
+    border-radius: 10px;
 }
-    td:first-child {
-        direction: ltr;
-    }
+
+td:first-child {
+    direction: ltr;
+}
+
 th:first-child, td:first-child {
     width: 60px;
     text-align: center;
     min-width: 40px;
 }
-.phone-screen{
+
+.phone-screen {
     overflow-x: auto;
 }
-@media only screen and (max-device-width: 600px){
-    td{
+
+@media only screen and (max-width: 600px) {
+    td {
         min-width: 100px;
         font-size: small;
     }
-    th{
+
+    th {
         min-width: 100px;
         font-size: small;
     }
+
     th:first-child, td:first-child {
         min-width: 50px;
     }
-    table{
+
+    table {
         min-width: 750px;
     }
 }
