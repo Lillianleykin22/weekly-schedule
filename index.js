@@ -28,19 +28,41 @@ function colorCell(cell) {
     } else if (hasWord(text, keywords.leisure)) {
         cell.style.backgroundColor = "#fff1d6";
     }
+    if (cell.dataset.color){
+        cell.style.backgroundColor = cell.dataset.color;
+    }
 }
 
+let selectedCell = null;
 const editableCells = [];
 cells.forEach(function (cell) {
     if (cell.cellIndex !== 0) {
         cell.contentEditable = "true";
         editableCells.push(cell);
 
+        cell.addEventListener("focus", function () {
+            selectedCell = cell;
+        });
         cell.addEventListener("blur", function () {
             colorCell(cell);
             saveSchedule();
         });
     }
+});
+const spanBtn = document.getElementById("spanBtn");
+spanBtn.addEventListener("click", function () {
+        document.getElementById("palette").classList.toggle("open");
+    });
+
+document.querySelectorAll(".swatch").forEach(function (swatch) {
+    swatch.addEventListener("click", function () {
+        if (selectedCell) {
+            selectedCell.dataset.color = swatch.dataset.color;
+            colorCell(selectedCell);
+            saveSchedule();
+
+        }
+    });
 });
 
 function getWeekId() {
@@ -88,13 +110,13 @@ const translations = {
         title: "הלו\"ז השבועי שלי", clear: "נקה הכל",
         sun: "יום ראשון", mon: "יום שני", tue: "יום שלישי",
         wed: "יום רביעי", thu: "יום חמישי", fri: "יום שישי", sat: "יום שבת",
-        study: "לימודים", work: "עבודה", leisure: "פנאי", cancel: "בוטל", showReport: "הצג דיווח", empty: "ריקים", reminder: "בעוד", minutes: "דקות"
+        study: "לימודים", work: "עבודה", leisure: "פנאי", cancel: "בוטל", showReport: "הצג דיווח", empty: "ריקים", reminder: "בעוד", minutes: "דקות", chooseColor: "בחר צבע"
     },
     en: {
         title: "My Weekly Schedule", clear: "Clear all",
         sun: "Sunday", mon: "Monday", tue: "Tuesday",
         wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday",
-        study: "Study", work: "Work", leisure: "Leisure", cancel: "Cancelled", showReport: "show report", empty: "empty", reminder: "In", minutes: "Minutes"
+        study: "Study", work: "Work", leisure: "Leisure", cancel: "Cancelled", showReport: "show report", empty: "empty", reminder: "In", minutes: "Minutes", chooseColor: "choose color"
     },
     ru: {
         title: "Моё еженедельное расписание",
@@ -113,7 +135,8 @@ const translations = {
         showReport: "Показать отчёт",
         empty: "Пусто",
         reminder: "Через",
-        minutes: " минут"
+        minutes: " минут",
+        chooseColor: "Выбрать цвет"
     }
 };
 
