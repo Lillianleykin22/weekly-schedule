@@ -28,7 +28,7 @@ function colorCell(cell) {
     } else if (hasWord(text, keywords.leisure)) {
         cell.style.backgroundColor = "#fff1d6";
     }
-    if (cell.dataset.color){
+    if (cell.dataset.color) {
         cell.style.backgroundColor = cell.dataset.color;
     }
 }
@@ -49,10 +49,11 @@ cells.forEach(function (cell) {
         });
     }
 });
+
 const spanBtn = document.getElementById("spanBtn");
 spanBtn.addEventListener("click", function () {
-        document.getElementById("palette").classList.toggle("open");
-    });
+    document.getElementById("palette").classList.toggle("open");
+});
 
 document.querySelectorAll(".swatch").forEach(function (swatch) {
     swatch.addEventListener("click", function () {
@@ -60,7 +61,6 @@ document.querySelectorAll(".swatch").forEach(function (swatch) {
             selectedCell.dataset.color = swatch.dataset.color;
             colorCell(selectedCell);
             saveSchedule();
-
         }
     });
 });
@@ -77,6 +77,11 @@ function saveSchedule() {
     });
     localStorage.setItem("schedule", JSON.stringify(data));
     localStorage.setItem("weekId", getWeekId());
+
+    const colors = editableCells.map(function (cell) {
+        return cell.dataset.color || "";
+    });
+    localStorage.setItem("scheduleColors", JSON.stringify(colors));
 }
 
 function loadSchedule() {
@@ -89,8 +94,10 @@ function loadSchedule() {
     }
 
     const data = JSON.parse(saved);
+    const colors = JSON.parse(localStorage.getItem("scheduleColors") || "[]");
     editableCells.forEach(function (cell, i) {
         cell.textContent = data[i] || "";
+        cell.dataset.color = colors[i] || "";
         colorCell(cell);
     });
 }
@@ -98,6 +105,7 @@ function loadSchedule() {
 document.getElementById("clearBtn").addEventListener("click", function () {
     editableCells.forEach(function (cell) {
         cell.textContent = "";
+        cell.dataset.color = "";
         colorCell(cell);
     });
     saveSchedule();
@@ -199,7 +207,7 @@ function showReport() {
         } else if (hasWord(text, keywords.leisure)) {
             count.leisure++;
         }
-    })
+    });
     document.getElementById("showReport").textContent =
         translations[language].study + ": " + count.study + " | " +
         translations[language].work + ": " + count.work + " | " +
@@ -244,13 +252,6 @@ setInterval(function () {
         }
         const language = localStorage.getItem("language") || "he";
 
-
-        alert(translations[language].reminder + " " + offset + " " + translations[language].minutes + ": " + text)
+        alert(translations[language].reminder + " " + offset + " " + translations[language].minutes + ": " + text);
     });
 }, 60000);
-
-
-
-
-
-
